@@ -21,6 +21,11 @@ import java.util.Locale
 
 class MainActivity : Activity(), LocationListener {
 
+    // Ultra mode: request a 250 ms interval. Actual GPS delivery depends on device hardware and signal.
+    private companion object {
+        const val GPS_UPDATE_INTERVAL_MS = 250L
+    }
+
     private lateinit var locationManager: LocationManager
 
     private lateinit var speedText: TextView
@@ -230,7 +235,7 @@ class MainActivity : Activity(), LocationListener {
         try {
             locationManager.requestLocationUpdates(
                 LocationManager.GPS_PROVIDER,
-                1000L,
+                GPS_UPDATE_INTERVAL_MS,
                 0f,
                 this
             )
